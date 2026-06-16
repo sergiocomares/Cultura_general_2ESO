@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reto 2.º ESO · 100 preguntas</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #312e81;
+      --bg3: #7c3aed;
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --warning: #f59e0b;
+      --soft: #f8fafc;
+      --shadow: 0 22px 60px rgba(2, 6, 23, 0.35);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.22), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.28), transparent 34%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      overflow-x: hidden;
+    }
+
+    .background-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(1px);
+      opacity: 0.22;
+      animation: float 11s ease-in-out infinite;
+    }
+
+    .blob.one {
+      width: 260px;
+      height: 260px;
+      background: #22d3ee;
+      top: 8%;
+      left: 6%;
+    }
+
+    .blob.two {
+      width: 360px;
+      height: 360px;
+      background: #f472b6;
+      bottom: -90px;
+      right: -70px;
+      animation-delay: -3s;
+    }
+
+    .blob.three {
+      width: 180px;
+      height: 180px;
+      background: #fde047;
+      top: 22%;
+      right: 15%;
+      animation-delay: -6s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-22px) scale(1.04); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 26px 0 36px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.6vw, 4.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+    }
+
+    .title-block p {
+      margin: 12px 0 0;
+      max-width: 680px;
+      color: rgba(255,255,255,0.78);
+      font-size: clamp(0.98rem, 1.7vw, 1.16rem);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .score-mini {
+      min-width: 178px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: white;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 45px rgba(0,0,0,0.16);
+      text-align: center;
+    }
+
+    .score-mini .number {
+      font-size: 2.4rem;
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .score-mini .label {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    aside {
+      position: sticky;
+      top: 16px;
+      border-radius: var(--radius);
+      padding: 16px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .aside-title {
+      font-weight: 950;
+      margin: 4px 0 12px;
+      color: #312e81;
+    }
+
+    .meter {
+      height: 12px;
+      background: #e9d5ff;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(124, 58, 237, 0.18);
+    }
+
+    .meter > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);
+      border-radius: inherit;
+      transition: width 0.35s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: #111827;
+    }
+
+    .stat span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .subject-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .subject-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #eef2ff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #374151;
+    }
+
+    .subject-chip .left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .subject-chip .name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .subject-chip .count {
+      color: #7c3aed;
+      background: #f3e8ff;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+
+    .card-top {
+      padding: clamp(18px, 3vw, 30px);
+      background:
+        linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(6, 182, 212, 0.12)),
+        #ffffff;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #4c1d95;
+      font-weight: 950;
+      font-size: 0.92rem;
+    }
+
+    .q-number {
+      color: var(--muted);
+      font-weight: 900;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .options {
+      padding: clamp(16px, 3vw, 30px);
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      border: 2px solid #e5e7eb;
+      background: white;
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      font-weight: 850;
+      color: #111827;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #a78bfa;
+      box-shadow: 0 12px 24px rgba(124, 58, 237, 0.12);
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .letter {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #4c1d95;
+      font-weight: 950;
+    }
+
+    .mark {
+      opacity: 0;
+      font-size: 1.3rem;
+      font-weight: 950;
+    }
+
+    .option.correct {
+      border-color: rgba(22, 163, 74, 0.75);
+      background: #f0fdf4;
+    }
+
+    .option.correct .letter {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .option.correct .mark {
+      opacity: 1;
+      color: var(--good);
+    }
+
+    .option.wrong {
+      border-color: rgba(220, 38, 38, 0.75);
+      background: #fef2f2;
+    }
+
+    .option.wrong .letter {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .option.wrong .mark {
+      opacity: 1;
+      color: var(--bad);
+    }
+
+    .feedback {
+      margin: 0 clamp(16px, 3vw, 30px) clamp(16px, 3vw, 30px);
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid #e5e7eb;
+      background: #f8fafc;
+      display: none;
+      animation: pop 0.22s ease-out;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    @keyframes pop {
+      from { transform: translateY(8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .feedback.good {
+      border-color: rgba(22, 163, 74, 0.32);
+      background: #f0fdf4;
+    }
+
+    .feedback.bad {
+      border-color: rgba(220, 38, 38, 0.32);
+      background: #fef2f2;
+    }
+
+    .feedback h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .feedback p {
+      margin: 0;
+      color: #374151;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 clamp(16px, 3vw, 30px) clamp(16px, 3vw, 30px);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button.action {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    button.action:hover {
+      transform: translateY(-1px);
+    }
+
+    button.action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .primary {
+      color: white;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      box-shadow: 0 14px 24px rgba(124, 58, 237, 0.22);
+    }
+
+    .secondary {
+      color: #312e81;
+      background: #ede9fe;
+    }
+
+    .ghost {
+      color: #374151;
+      background: #f3f4f6;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .result-card {
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.78);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .result-hero {
+      padding: clamp(22px, 4vw, 42px);
+      background:
+        linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(236, 72, 153, 0.14)),
+        white;
+      text-align: center;
+    }
+
+    .big-score {
+      font-size: clamp(3rem, 8vw, 6.3rem);
+      line-height: 0.92;
+      font-weight: 1000;
+      letter-spacing: -0.08em;
+      color: #4c1d95;
+      margin: 8px 0 6px;
+    }
+
+    .result-hero h2 {
+      font-size: clamp(1.7rem, 4vw, 3rem);
+    }
+
+    .result-hero p {
+      color: var(--muted);
+      font-weight: 750;
+      margin: 10px auto 0;
+      max-width: 720px;
+      line-height: 1.55;
+    }
+
+    .breakdown {
+      padding: clamp(16px, 3vw, 30px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .break {
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .break strong {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 99px;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #22c55e, #7c3aed);
+    }
+
+    .review {
+      padding: 0 clamp(16px, 3vw, 30px) clamp(16px, 3vw, 30px);
+      display: none;
+    }
+
+    .review.show {
+      display: block;
+    }
+
+    .review-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 13px;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .review-item .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .review-item p {
+      margin: 6px 0;
+      line-height: 1.45;
+    }
+
+    .ok {
+      color: var(--good);
+      font-weight: 950;
+    }
+
+    .ko {
+      color: var(--bad);
+      font-weight: 950;
+    }
+
+    .footer-actions {
+      padding: 0 clamp(16px, 3vw, 30px) clamp(16px, 3vw, 30px);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+
+      .score-mini {
+        text-align: left;
+        min-width: 0;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      .subject-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .breakdown {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app {
+        width: min(100% - 18px, 1120px);
+        padding-top: 14px;
+      }
+
+      .subject-list {
+        grid-template-columns: 1fr;
+      }
+
+      .option {
+        grid-template-columns: auto 1fr;
+      }
+
+      .mark {
+        display: none;
+      }
+
+      .actions {
+        align-items: stretch;
+      }
+
+      .btn-row, button.action {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-shapes" aria-hidden="true">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+  </div>
+
+  <div class="app">
+    <header>
+      <section class="title-block">
+        <div class="pill">🚀 Reto general · 2.º ESO</div>
+        <h1>100 preguntas para repasar el curso</h1>
+        <p>Actividad autocorregible con preguntas alternadas por materias. Al responder, aparece inmediatamente la explicación para aprender del acierto o del error.</p>
+      </section>
+      <section class="score-mini" aria-label="Marcador">
+        <div class="number" id="miniScore">0</div>
+        <div class="label">aciertos acumulados</div>
+      </section>
+    </header>
+
+    <section class="layout">
+      <aside>
+        <div class="aside-title">Progreso de la actividad</div>
+        <div class="meter" aria-label="Barra de progreso"><div id="progressBar"></div></div>
+        <div class="stats-grid">
+          <div class="stat"><strong id="answeredCount">0</strong><span>respondidas</span></div>
+          <div class="stat"><strong id="remainingCount">100</strong><span>pendientes</span></div>
+        </div>
+        <div class="aside-title">Materias alternadas</div>
+        <div class="subject-list" id="subjectList"></div>
+      </aside>
+
+      <main>
+        <section id="quizScreen" class="screen active">
+          <article class="card">
+            <div class="card-top">
+              <div class="question-meta">
+                <span class="badge" id="subjectBadge">Materia</span>
+                <span class="q-number" id="questionNumber">Pregunta 1 de 100</span>
+              </div>
+              <h2 id="questionText">Pregunta</h2>
+            </div>
+
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback">
+              <h3 id="feedbackTitle"></h3>
+              <p id="feedbackText"></p>
+            </div>
+
+            <div class="actions">
+              <div class="hint" id="hintText">Elige una opción para ver la explicación.</div>
+              <div class="btn-row">
+                <button class="action ghost" id="prevBtn">Anterior</button>
+                <button class="action primary" id="nextBtn">Siguiente</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="resultScreen" class="screen">
+          <article class="result-card">
+            <div class="result-hero">
+              <div class="pill" style="color:#4c1d95;background:#ede9fe;border-color:#ddd6fe;">🏁 Resultado final</div>
+              <h2>Actividad terminada</h2>
+              <div class="big-score" id="finalScore">0/100</div>
+              <p id="finalMessage">Resumen del resultado.</p>
+            </div>
+            <div class="breakdown" id="breakdown"></div>
+            <div class="footer-actions">
+              <button class="action secondary" id="toggleReviewBtn">Ver revisión completa</button>
+              <button class="action primary" id="restartBtn">Reiniciar actividad</button>
+            </div>
+            <div class="review" id="review"></div>
+          </article>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "¿Cuál es el mínimo común múltiplo de 12 y 18?",
+    "options": [
+      "6",
+      "24",
+      "36",
+      "72"
+    ],
+    "answer": 2,
+    "explanation": "Descomponemos: 12 = 2² · 3 y 18 = 2 · 3². El m.c.m. toma todos los factores con el mayor exponente: 2² · 3² = 4 · 9 = 36."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "En la oración «Mi hermana pequeña lee mucho», ¿cuál es el sujeto?",
+    "options": [
+      "lee mucho",
+      "Mi hermana pequeña",
+      "hermana",
+      "mucho"
+    ],
+    "answer": 1,
+    "explanation": "Para encontrar el sujeto preguntamos al verbo: ¿quién lee mucho? La respuesta es «Mi hermana pequeña»."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "What is the past simple of the verb «go»?",
+    "options": [
+      "goed",
+      "went",
+      "gone",
+      "goes"
+    ],
+    "answer": 1,
+    "explanation": "«Go» is an irregular verb. Its past simple form is «went»: Yesterday I went to school."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Qué acontecimiento suele marcar el inicio de la Edad Media en Europa occidental?",
+    "options": [
+      "La caída del Imperio romano de Occidente",
+      "La Revolución francesa",
+      "El descubrimiento de América",
+      "La Primera Guerra Mundial"
+    ],
+    "answer": 0,
+    "explanation": "Tradicionalmente se toma el año 476, con la caída del Imperio romano de Occidente, como inicio de la Edad Media."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "¿Cuál es la unidad básica de masa en el Sistema Internacional?",
+    "options": [
+      "metro",
+      "kilogramo",
+      "segundo",
+      "litro"
+    ],
+    "answer": 1,
+    "explanation": "La masa mide la cantidad de materia y su unidad en el Sistema Internacional es el kilogramo, kg."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "¿Para qué sirve el calentamiento antes de hacer ejercicio?",
+    "options": [
+      "Para cansarse antes",
+      "Para preparar el cuerpo y evitar lesiones",
+      "Para saltarse la actividad",
+      "Para bajar la temperatura corporal"
+    ],
+    "answer": 1,
+    "explanation": "El calentamiento aumenta poco a poco la temperatura corporal y prepara músculos, articulaciones y corazón."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "Un algoritmo es...",
+    "options": [
+      "un conjunto ordenado de pasos para resolver un problema",
+      "una pieza de metal",
+      "un virus informático",
+      "una imagen decorativa"
+    ],
+    "answer": 0,
+    "explanation": "Un algoritmo explica paso a paso qué hacer para llegar a una solución, como una receta o unas instrucciones."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "¿Cuántas líneas tiene un pentagrama?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "El pentagrama tiene cinco líneas y cuatro espacios donde se colocan las notas musicales."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "En la mezcla tradicional de pigmentos escolares, ¿cuáles son colores primarios?",
+    "options": [
+      "rojo, azul y amarillo",
+      "verde, naranja y violeta",
+      "blanco, gris y negro",
+      "rosa, marrón y beige"
+    ],
+    "answer": 0,
+    "explanation": "Los colores primarios tradicionales son rojo, azul y amarillo; con ellos se pueden obtener muchos otros colores."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "La empatía consiste en...",
+    "options": [
+      "ponerse en el lugar de otra persona",
+      "ignorar a los demás",
+      "reírse de los problemas ajenos",
+      "imponer siempre la opinión propia"
+    ],
+    "answer": 0,
+    "explanation": "Ser empático significa intentar comprender cómo se siente otra persona antes de juzgarla."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "Calcula: (-3)² + 5",
+    "options": [
+      "-4",
+      "11",
+      "14",
+      "-14"
+    ],
+    "answer": 2,
+    "explanation": "Primero se calcula la potencia: (-3)² = 9, porque negativo por negativo da positivo. Después sumamos: 9 + 5 = 14."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "En «un coche rojo», ¿qué palabra es un adjetivo?",
+    "options": [
+      "un",
+      "coche",
+      "rojo",
+      "ninguna"
+    ],
+    "answer": 2,
+    "explanation": "El adjetivo acompaña al sustantivo y dice una cualidad. «Rojo» indica una característica del coche."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Choose the correct option: «She ___ playing football.»",
+    "options": [
+      "am",
+      "is",
+      "are",
+      "be"
+    ],
+    "answer": 1,
+    "explanation": "With «she» we use «is». The correct sentence is: She is playing football."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "En la sociedad medieval, ¿qué grupo pertenecía al estamento privilegiado?",
+    "options": [
+      "Campesinado",
+      "Nobleza",
+      "Siervos",
+      "Artesanos urbanos"
+    ],
+    "answer": 1,
+    "explanation": "La nobleza y el clero eran estamentos privilegiados porque tenían ventajas legales y sociales frente al campesinado."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "La densidad se calcula como...",
+    "options": [
+      "masa ÷ volumen",
+      "volumen ÷ masa",
+      "masa · volumen",
+      "masa + volumen"
+    ],
+    "answer": 0,
+    "explanation": "La densidad indica cuánta masa hay en un volumen. Se calcula con la fórmula d = m / V."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "La resistencia aeróbica se relaciona con...",
+    "options": [
+      "esfuerzos largos y moderados",
+      "levantar el máximo peso una vez",
+      "estar sentado",
+      "solo hacer estiramientos"
+    ],
+    "answer": 0,
+    "explanation": "La resistencia aeróbica permite mantener un esfuerzo durante bastante tiempo, como correr suave o nadar."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "El hardware de un ordenador es...",
+    "options": [
+      "la parte física",
+      "los programas",
+      "internet",
+      "una contraseña"
+    ],
+    "answer": 0,
+    "explanation": "Hardware son los componentes que se pueden tocar: teclado, pantalla, ratón, placa base, memoria, etc."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "La clave de sol sirve para...",
+    "options": [
+      "indicar la colocación de las notas en el pentagrama",
+      "subir el volumen siempre",
+      "marcar el final de una canción",
+      "tocar solo percusión"
+    ],
+    "answer": 0,
+    "explanation": "La clave de sol fija la posición de la nota sol y ayuda a leer las demás notas en el pentagrama."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "¿Cuáles son colores cálidos?",
+    "options": [
+      "azul y verde",
+      "rojo, naranja y amarillo",
+      "negro y gris",
+      "violeta y azul"
+    ],
+    "answer": 1,
+    "explanation": "Los colores cálidos recuerdan al fuego o al sol: rojo, naranja y amarillo."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "Un estereotipo es...",
+    "options": [
+      "una idea simplificada sobre un grupo de personas",
+      "una ley matemática",
+      "un alimento saludable",
+      "una herramienta digital"
+    ],
+    "answer": 0,
+    "explanation": "Los estereotipos generalizan y pueden ser injustos porque no tienen en cuenta a cada persona individualmente."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "¿Cuánto es el 25% de 80?",
+    "options": [
+      "15",
+      "20",
+      "25",
+      "40"
+    ],
+    "answer": 1,
+    "explanation": "El 25% equivale a 1/4. Entonces calculamos 80 ÷ 4 = 20."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "¿Cuál es un sinónimo de «alegre»?",
+    "options": [
+      "triste",
+      "contento",
+      "rápido",
+      "oscuro"
+    ],
+    "answer": 1,
+    "explanation": "Un sinónimo es una palabra con significado parecido. «Alegre» y «contento» significan prácticamente lo mismo."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Which option is correct for plural nouns?",
+    "options": [
+      "There is three books",
+      "There are three books",
+      "There am three books",
+      "There be three books"
+    ],
+    "answer": 1,
+    "explanation": "We use «there are» with plural nouns: There are three books."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Qué era el feudalismo?",
+    "options": [
+      "Un sistema basado en feudos y relaciones de vasallaje",
+      "Una forma de democracia directa",
+      "Un tipo de comercio marítimo",
+      "Una religión medieval"
+    ],
+    "answer": 0,
+    "explanation": "El feudalismo se basaba en la posesión de tierras o feudos y en relaciones de dependencia entre señores y vasallos."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "Una sustancia pura está formada por...",
+    "options": [
+      "varias sustancias mezcladas siempre",
+      "un solo tipo de materia con propiedades definidas",
+      "agua y arena",
+      "cualquier mezcla visible"
+    ],
+    "answer": 1,
+    "explanation": "Una sustancia pura tiene composición fija y propiedades características, como el agua pura o el oxígeno."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "La flexibilidad es la capacidad de...",
+    "options": [
+      "mover una articulación con amplitud",
+      "correr más rápido que todos",
+      "levantar mucho peso",
+      "memorizar reglas"
+    ],
+    "answer": 0,
+    "explanation": "La flexibilidad depende de músculos y articulaciones, y permite realizar movimientos amplios sin molestias."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "El software es...",
+    "options": [
+      "la carcasa",
+      "los programas y aplicaciones",
+      "el cable de red",
+      "la mesa del ordenador"
+    ],
+    "answer": 1,
+    "explanation": "Software son las instrucciones y programas que permiten usar el dispositivo, como el sistema operativo o un navegador."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "En un compás de 4/4, una negra suele durar...",
+    "options": [
+      "un pulso",
+      "dos pulsos",
+      "medio pulso",
+      "cuatro pulsos"
+    ],
+    "answer": 0,
+    "explanation": "En 4/4, la negra se toma normalmente como unidad de pulso: dura un tiempo."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "Los colores complementarios son...",
+    "options": [
+      "colores opuestos en el círculo cromático",
+      "colores iguales",
+      "solo colores oscuros",
+      "colores sin saturación"
+    ],
+    "answer": 0,
+    "explanation": "Los complementarios están enfrentados en el círculo cromático y generan mucho contraste visual."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "Para resolver un conflicto de forma positiva conviene...",
+    "options": [
+      "dialogar y escuchar",
+      "gritar más fuerte",
+      "usar insultos",
+      "evitar cualquier norma"
+    ],
+    "answer": 0,
+    "explanation": "El diálogo permite explicar lo que ocurre, escuchar a la otra parte y buscar una solución aceptable."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "Resuelve la ecuación: 2x + 5 = 17",
+    "options": [
+      "x = 4",
+      "x = 5",
+      "x = 6",
+      "x = 11"
+    ],
+    "answer": 2,
+    "explanation": "Restamos 5 en los dos miembros: 2x = 12. Después dividimos entre 2: x = 6."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "¿Cuál de estas palabras está correctamente acentuada?",
+    "options": [
+      "camion",
+      "canción",
+      "lapiz",
+      "arbol"
+    ],
+    "answer": 1,
+    "explanation": "«Canción» lleva tilde porque es una palabra aguda terminada en -n. Las agudas terminadas en vocal, -n o -s llevan tilde."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Translate: «I have to study.»",
+    "options": [
+      "Yo puedo estudiar",
+      "Yo tengo que estudiar",
+      "Yo estudio siempre",
+      "Yo estudié"
+    ],
+    "answer": 1,
+    "explanation": "«Have to» expresa obligación. Por eso «I have to study» significa «Tengo que estudiar»."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Dónde surgió el islam en el siglo VII?",
+    "options": [
+      "Península arábiga",
+      "Península ibérica",
+      "China",
+      "América"
+    ],
+    "answer": 0,
+    "explanation": "El islam nació en la península arábiga en el siglo VII, en torno a ciudades como La Meca y Medina."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "La mezcla de agua y arena es...",
+    "options": [
+      "homogénea",
+      "heterogénea",
+      "una sustancia pura",
+      "un elemento químico"
+    ],
+    "answer": 1,
+    "explanation": "Es heterogénea porque se distinguen sus componentes y la arena puede separarse del agua por filtración o decantación."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "Durante la actividad física es importante hidratarse porque...",
+    "options": [
+      "el agua no influye",
+      "ayuda a regular la temperatura y el rendimiento",
+      "evita estudiar",
+      "aumenta siempre la fuerza máxima"
+    ],
+    "answer": 1,
+    "explanation": "Al sudar perdemos agua. Beber ayuda a mantener el cuerpo funcionando correctamente y reduce el riesgo de mareos."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "¿Cuál es una contraseña más segura?",
+    "options": [
+      "123456",
+      "sergio",
+      "A8!mP2z#q",
+      "password"
+    ],
+    "answer": 2,
+    "explanation": "Una contraseña segura combina letras, números y símbolos, y evita palabras fáciles o datos personales."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "El tempo indica...",
+    "options": [
+      "la velocidad de la música",
+      "el color del instrumento",
+      "el número de músicos",
+      "la letra de una canción"
+    ],
+    "answer": 0,
+    "explanation": "El tempo marca si una pieza va lenta, moderada o rápida."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "La perspectiva sirve para representar...",
+    "options": [
+      "profundidad en una superficie plana",
+      "solo texturas",
+      "sonidos",
+      "la temperatura"
+    ],
+    "answer": 0,
+    "explanation": "La perspectiva permite que un dibujo plano parezca tener distancia, profundidad y volumen."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "La escucha activa implica...",
+    "options": [
+      "prestar atención y no interrumpir",
+      "mirar el móvil mientras hablan",
+      "cambiar de tema siempre",
+      "responder sin escuchar"
+    ],
+    "answer": 0,
+    "explanation": "Escuchar activamente supone atender, mirar, preguntar con respeto y comprobar que se ha entendido."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "Un triángulo tiene base 10 cm y altura 6 cm. ¿Cuál es su área?",
+    "options": [
+      "16 cm²",
+      "30 cm²",
+      "60 cm²",
+      "120 cm²"
+    ],
+    "answer": 1,
+    "explanation": "El área de un triángulo es base · altura ÷ 2. Por tanto: 10 · 6 ÷ 2 = 30 cm²."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "¿Cuál es la finalidad principal de un texto narrativo?",
+    "options": [
+      "Dar instrucciones",
+      "Contar una historia",
+      "Definir conceptos",
+      "Hacer una lista"
+    ],
+    "answer": 1,
+    "explanation": "Un texto narrativo presenta unos hechos que ocurren a unos personajes en un tiempo y un lugar."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "What is the comparative form of «big»?",
+    "options": [
+      "biger",
+      "more big",
+      "bigger",
+      "biggest"
+    ],
+    "answer": 2,
+    "explanation": "Con adjetivos cortos se añade -er. Además, en «big» se duplica la consonante final: bigger."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Qué fue Al-Ándalus?",
+    "options": [
+      "Un reino cristiano del norte",
+      "El territorio musulmán de la península ibérica",
+      "Una ciudad romana",
+      "Un imperio asiático"
+    ],
+    "answer": 1,
+    "explanation": "Al-Ándalus fue el territorio de la península ibérica bajo dominio musulmán durante la Edad Media."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "En un cambio químico...",
+    "options": [
+      "solo cambia la forma",
+      "aparecen sustancias nuevas",
+      "la materia desaparece",
+      "siempre se congela algo"
+    ],
+    "answer": 1,
+    "explanation": "Un cambio químico produce sustancias nuevas con propiedades diferentes, como al quemar papel o al oxidarse el hierro."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "Tomarse el pulso sirve para conocer...",
+    "options": [
+      "la frecuencia cardiaca",
+      "la altura",
+      "la flexibilidad",
+      "el peso exacto"
+    ],
+    "answer": 0,
+    "explanation": "El pulso indica cuántas veces late el corazón por minuto, es decir, la frecuencia cardiaca."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "Una URL es...",
+    "options": [
+      "la dirección de una página web",
+      "un tipo de ratón",
+      "una unidad de masa",
+      "un archivo de audio siempre"
+    ],
+    "answer": 0,
+    "explanation": "La URL es la dirección que escribimos o abrimos para acceder a una página web concreta."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "La dinámica musical se refiere a...",
+    "options": [
+      "la intensidad del sonido",
+      "el idioma de la canción",
+      "la altura de los edificios",
+      "la edad del compositor"
+    ],
+    "answer": 0,
+    "explanation": "La dinámica indica si se toca suave, fuerte, creciendo, disminuyendo, etc."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "La textura visual representa...",
+    "options": [
+      "el aspecto de una superficie",
+      "el sonido de una imagen",
+      "el peso real del papel",
+      "una operación matemática"
+    ],
+    "answer": 0,
+    "explanation": "La textura muestra si una superficie parece rugosa, lisa, áspera, suave, etc."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "En España, el contenedor azul se usa normalmente para...",
+    "options": [
+      "papel y cartón",
+      "vidrio",
+      "restos orgánicos",
+      "pilas"
+    ],
+    "answer": 0,
+    "explanation": "El contenedor azul se destina a papel y cartón. Separar residuos ayuda a reciclar mejor."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "Si 3 cuadernos cuestan 6 €, ¿cuánto cuestan 5 cuadernos al mismo precio?",
+    "options": [
+      "8 €",
+      "9 €",
+      "10 €",
+      "12 €"
+    ],
+    "answer": 2,
+    "explanation": "Primero hallamos el precio de un cuaderno: 6 ÷ 3 = 2 €. Luego 5 cuadernos cuestan 5 · 2 = 10 €."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "En «Laura compró un libro», ¿cuál es el complemento directo?",
+    "options": [
+      "Laura",
+      "compró",
+      "un libro",
+      "ninguno"
+    ],
+    "answer": 2,
+    "explanation": "Preguntamos al verbo: ¿qué compró Laura? La respuesta es «un libro», por eso es complemento directo."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "What does «Can I open the window?» express?",
+    "options": [
+      "A prohibition",
+      "A permission request",
+      "A past action",
+      "A description"
+    ],
+    "answer": 1,
+    "explanation": "«Can I...?» se usa para pedir permiso: ¿Puedo abrir la ventana?"
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Qué elemento es típico del arte románico?",
+    "options": [
+      "Arco de medio punto",
+      "Rascacielos",
+      "Cúpulas de cristal",
+      "Columnas de hierro industrial"
+    ],
+    "answer": 0,
+    "explanation": "El arte románico usa muros gruesos, poca luz y arcos de medio punto."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "Una disolución con pH menor que 7 es...",
+    "options": [
+      "ácida",
+      "básica",
+      "neutra",
+      "sólida"
+    ],
+    "answer": 0,
+    "explanation": "En la escala de pH, los valores menores que 7 son ácidos, 7 es neutro y mayores que 7 son básicos."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "El «fair play» significa...",
+    "options": [
+      "ganar a cualquier precio",
+      "jugar limpio y respetar normas y rivales",
+      "hacer trampas si nadie mira",
+      "no participar nunca"
+    ],
+    "answer": 1,
+    "explanation": "El juego limpio implica respetar las reglas, aceptar resultados y tratar bien a compañeros, rivales y árbitros."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "En una hoja de cálculo, una celda es...",
+    "options": [
+      "la intersección de una fila y una columna",
+      "solo una imagen",
+      "el título del documento",
+      "un cable"
+    ],
+    "answer": 0,
+    "explanation": "Las celdas se identifican con columna y fila, como A1 o C5, y sirven para introducir datos o fórmulas."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "Una melodía es...",
+    "options": [
+      "una sucesión de sonidos con sentido musical",
+      "un golpe aislado sin orden",
+      "el silencio total",
+      "un aparato eléctrico"
+    ],
+    "answer": 0,
+    "explanation": "La melodía se forma al encadenar notas de distinta altura y duración."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "Un collage se realiza principalmente con...",
+    "options": [
+      "elementos recortados y pegados",
+      "solo ecuaciones",
+      "solo sonidos",
+      "un único punto"
+    ],
+    "answer": 0,
+    "explanation": "El collage combina papeles, fotografías u otros materiales pegados para formar una composición."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "La igualdad significa que todas las personas deben tener...",
+    "options": [
+      "los mismos derechos y oportunidades",
+      "los mismos gustos",
+      "la misma ropa",
+      "la misma altura"
+    ],
+    "answer": 0,
+    "explanation": "La igualdad busca que nadie sea discriminado y que todas las personas tengan derechos y oportunidades reales."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "¿Cuál es la mediana de estos datos: 4, 7, 7, 10, 12?",
+    "options": [
+      "4",
+      "7",
+      "8",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "Los datos ya están ordenados. Como hay 5 datos, la mediana es el valor central, es decir, el tercer dato: 7."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "¿Cuál es el antónimo de «generoso»?",
+    "options": [
+      "amable",
+      "egoísta",
+      "valiente",
+      "educado"
+    ],
+    "answer": 1,
+    "explanation": "Un antónimo es una palabra de significado contrario. Lo contrario de generoso es egoísta."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Choose the correct negative sentence:",
+    "options": [
+      "He don't like fish",
+      "He doesn't like fish",
+      "He not likes fish",
+      "He isn't like fish"
+    ],
+    "answer": 1,
+    "explanation": "En presente simple negativo con «he/she/it» usamos «doesn't» y el verbo en forma base: He doesn't like fish."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Para qué sirve la escala de un mapa?",
+    "options": [
+      "Para saber el color del mapa",
+      "Para calcular distancias reales",
+      "Para ordenar países alfabéticamente",
+      "Para saber la población exacta"
+    ],
+    "answer": 1,
+    "explanation": "La escala relaciona la distancia en el mapa con la distancia real. Así podemos convertir centímetros del mapa en kilómetros reales."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "El átomo es...",
+    "options": [
+      "una célula",
+      "una unidad básica de la materia",
+      "un órgano",
+      "una mezcla"
+    ],
+    "answer": 1,
+    "explanation": "La materia está formada por átomos. Los átomos se combinan para formar moléculas y sustancias."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "La fuerza es la capacidad de...",
+    "options": [
+      "vencer o soportar una resistencia",
+      "dormir más",
+      "recordar fechas",
+      "escuchar música"
+    ],
+    "answer": 0,
+    "explanation": "Usamos la fuerza cuando empujamos, tiramos, saltamos, levantamos o mantenemos una postura."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "Guardar un archivo en la nube significa...",
+    "options": [
+      "guardarlo en servidores accesibles por internet",
+      "meterlo dentro de una nube real",
+      "borrarlo del ordenador siempre",
+      "imprimirlo"
+    ],
+    "answer": 0,
+    "explanation": "La nube permite guardar archivos online y acceder a ellos desde distintos dispositivos con conexión."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "El ritmo organiza...",
+    "options": [
+      "duraciones, pulsos y acentos",
+      "solo el color del escenario",
+      "la ropa de los músicos",
+      "el precio de las entradas"
+    ],
+    "answer": 0,
+    "explanation": "El ritmo ordena cuánto duran los sonidos y silencios, y dónde caen los acentos."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "Hay simetría cuando...",
+    "options": [
+      "dos partes se corresponden respecto a un eje",
+      "todo está desordenado",
+      "no hay relación entre las partes",
+      "solo se usan líneas curvas"
+    ],
+    "answer": 0,
+    "explanation": "En una figura simétrica, una mitad coincide con la otra al reflejarse respecto a un eje."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "El acoso escolar se caracteriza por...",
+    "options": [
+      "agresiones repetidas y desequilibrio de poder",
+      "un desacuerdo puntual",
+      "una broma aceptada por todos",
+      "un juego voluntario"
+    ],
+    "answer": 0,
+    "explanation": "El acoso no es una simple discusión: se repite, daña y suele haber una persona o grupo con más poder."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?",
+    "options": [
+      "10 cm",
+      "12 cm",
+      "14 cm",
+      "48 cm"
+    ],
+    "answer": 0,
+    "explanation": "Aplicamos Pitágoras: h² = 6² + 8² = 36 + 64 = 100. Entonces h = √100 = 10 cm."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "Elige la opción correcta: «No fui al parque ___ llovía»",
+    "options": [
+      "por que",
+      "porque",
+      "porqué",
+      "por qué"
+    ],
+    "answer": 1,
+    "explanation": "Se escribe «porque» junto cuando introduce una causa o explicación: no fui al parque porque llovía."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Which time expression usually goes with the past simple?",
+    "options": [
+      "now",
+      "usually",
+      "yesterday",
+      "every day"
+    ],
+    "answer": 2,
+    "explanation": "«Yesterday» indica una acción terminada en el pasado, por eso suele usarse con past simple."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Qué mide la densidad de población?",
+    "options": [
+      "Habitantes por kilómetro cuadrado",
+      "Número de ciudades",
+      "Altura de las montañas",
+      "Cantidad de ríos"
+    ],
+    "answer": 0,
+    "explanation": "La densidad de población se calcula dividiendo la población entre la superficie: habitantes/km²."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "La velocidad media se calcula como...",
+    "options": [
+      "tiempo ÷ distancia",
+      "distancia ÷ tiempo",
+      "fuerza ÷ masa",
+      "masa ÷ volumen"
+    ],
+    "answer": 1,
+    "explanation": "La velocidad relaciona la distancia recorrida con el tiempo empleado: v = distancia / tiempo."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "La vuelta a la calma al final de la clase sirve para...",
+    "options": [
+      "volver progresivamente al reposo",
+      "empezar a máxima intensidad",
+      "evitar beber agua",
+      "castigar al grupo"
+    ],
+    "answer": 0,
+    "explanation": "Después del esfuerzo conviene bajar la intensidad poco a poco y realizar estiramientos suaves o respiración."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "¿Cuál de estos es un dispositivo de entrada?",
+    "options": [
+      "monitor",
+      "impresora",
+      "teclado",
+      "altavoz"
+    ],
+    "answer": 2,
+    "explanation": "Un dispositivo de entrada permite introducir información en el ordenador. El teclado introduce texto y órdenes."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "Un acorde es...",
+    "options": [
+      "varias notas sonando a la vez",
+      "una sola nota siempre",
+      "un tipo de silencio",
+      "una partitura vacía"
+    ],
+    "answer": 0,
+    "explanation": "Cuando dos o más notas suenan simultáneamente se forma un acorde."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "La línea del horizonte en perspectiva suele representar...",
+    "options": [
+      "la altura de los ojos del observador",
+      "el borde de la hoja siempre",
+      "una sombra",
+      "una textura"
+    ],
+    "answer": 0,
+    "explanation": "La línea del horizonte marca el nivel visual del observador y ayuda a colocar los puntos de fuga."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "Proteger la privacidad significa...",
+    "options": [
+      "cuidar los datos personales propios y ajenos",
+      "publicar todo en internet",
+      "compartir contraseñas",
+      "difundir fotos sin permiso"
+    ],
+    "answer": 0,
+    "explanation": "La privacidad se respeta no compartiendo datos, imágenes o información personal sin consentimiento."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "¿Qué fracción representa el número decimal 0,75?",
+    "options": [
+      "1/2",
+      "2/3",
+      "3/4",
+      "4/5"
+    ],
+    "answer": 2,
+    "explanation": "0,75 significa 75/100. Simplificamos dividiendo entre 25: 75/100 = 3/4."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "¿Qué forma verbal es correcta?",
+    "options": [
+      "haiga",
+      "haya",
+      "habemos",
+      "hubieron muchas personas"
+    ],
+    "answer": 1,
+    "explanation": "La forma correcta del presente de subjuntivo del verbo haber es «haya». «Haiga» es vulgarismo y no se considera correcto."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Choose the correct question: «___ water do you drink?»",
+    "options": [
+      "How many",
+      "How much",
+      "How old",
+      "How long"
+    ],
+    "answer": 1,
+    "explanation": "«Water» es incontable, así que preguntamos con «How much». Para contables usaríamos «How many»."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "¿Cuál de estas actividades pertenece al sector primario?",
+    "options": [
+      "Pesca",
+      "Comercio",
+      "Transporte",
+      "Programación"
+    ],
+    "answer": 0,
+    "explanation": "El sector primario obtiene recursos directamente de la naturaleza: agricultura, ganadería, pesca, minería o explotación forestal."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "¿Cuál es la unidad de fuerza en el Sistema Internacional?",
+    "options": [
+      "newton",
+      "kilogramo",
+      "litro",
+      "grado Celsius"
+    ],
+    "answer": 0,
+    "explanation": "La fuerza se mide en newtons, cuyo símbolo es N."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "Una postura saludable al sentarse incluye...",
+    "options": [
+      "espalda apoyada y pies en el suelo",
+      "espalda encorvada siempre",
+      "cuello muy inclinado",
+      "sentarse de cualquier manera"
+    ],
+    "answer": 0,
+    "explanation": "Una buena higiene postural reduce molestias. Conviene apoyar la espalda, colocar los pies y no forzar cuello ni hombros."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "En programación por bloques, un bloque «si... entonces...» representa...",
+    "options": [
+      "una condición",
+      "un color",
+      "una imagen",
+      "una contraseña"
+    ],
+    "answer": 0,
+    "explanation": "Un condicional ejecuta una acción solo si se cumple una condición, por ejemplo: si la respuesta es correcta, suma puntos."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "Una orquesta está formada por...",
+    "options": [
+      "familias de instrumentos",
+      "solo cantantes",
+      "solo guitarras eléctricas",
+      "únicamente tambores"
+    ],
+    "answer": 0,
+    "explanation": "La orquesta agrupa familias como cuerda, viento madera, viento metal y percusión."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "Un logotipo es...",
+    "options": [
+      "un signo gráfico que identifica una marca o entidad",
+      "una partitura",
+      "un músculo",
+      "un mapa físico"
+    ],
+    "answer": 0,
+    "explanation": "El logotipo resume visualmente la identidad de una marca, grupo, proyecto o institución."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "La responsabilidad consiste en...",
+    "options": [
+      "cumplir obligaciones y asumir consecuencias",
+      "culpar siempre a otros",
+      "no hacer tareas nunca",
+      "romper normas"
+    ],
+    "answer": 0,
+    "explanation": "Una persona responsable intenta cumplir sus compromisos y reconoce sus errores para mejorar."
+  },
+  {
+    "subject": "Matemáticas",
+    "icon": "🧮",
+    "question": "Si al duplicar una cantidad también se duplica la otra, ¿qué tipo de proporcionalidad hay?",
+    "options": [
+      "Inversa",
+      "Directa",
+      "Compuesta",
+      "Ninguna"
+    ],
+    "answer": 1,
+    "explanation": "En la proporcionalidad directa, si una magnitud se multiplica por un número, la otra también se multiplica por el mismo número."
+  },
+  {
+    "subject": "Lengua Castellana",
+    "icon": "📚",
+    "question": "¿Qué recurso literario aparece en «Te lo he dicho mil veces»?",
+    "options": [
+      "Metáfora",
+      "Hipérbole",
+      "Personificación",
+      "Comparación"
+    ],
+    "answer": 1,
+    "explanation": "Es una hipérbole porque exagera la cantidad de veces para dar más fuerza a la expresión."
+  },
+  {
+    "subject": "Inglés",
+    "icon": "🇬🇧",
+    "question": "Words like «always», «usually» and «sometimes» are...",
+    "options": [
+      "prepositions",
+      "adverbs of frequency",
+      "articles",
+      "pronouns"
+    ],
+    "answer": 1,
+    "explanation": "Indican con qué frecuencia ocurre una acción, por eso son adverbios de frecuencia."
+  },
+  {
+    "subject": "Geografía e Historia",
+    "icon": "🏰",
+    "question": "España es una...",
+    "options": [
+      "monarquía parlamentaria",
+      "república federal",
+      "dictadura militar",
+      "monarquía absoluta"
+    ],
+    "answer": 0,
+    "explanation": "España tiene rey, pero las decisiones políticas dependen del Parlamento y del Gobierno elegido democráticamente."
+  },
+  {
+    "subject": "Física y Química",
+    "icon": "⚗️",
+    "question": "La fusión es el paso de...",
+    "options": [
+      "líquido a gas",
+      "sólido a líquido",
+      "gas a líquido",
+      "líquido a sólido"
+    ],
+    "answer": 1,
+    "explanation": "La fusión ocurre cuando un sólido se calienta y pasa a líquido, como el hielo al derretirse."
+  },
+  {
+    "subject": "Educación Física",
+    "icon": "🏃",
+    "question": "La coordinación permite...",
+    "options": [
+      "realizar movimientos de forma ordenada y eficaz",
+      "solo correr más rápido",
+      "evitar cualquier movimiento",
+      "tener más sueño"
+    ],
+    "answer": 0,
+    "explanation": "La coordinación ayuda a combinar movimientos con precisión, por ejemplo al botar, lanzar y desplazarse a la vez."
+  },
+  {
+    "subject": "Tecnología y Digitalización",
+    "icon": "💻",
+    "question": "¿Qué material es buen conductor eléctrico?",
+    "options": [
+      "cobre",
+      "madera seca",
+      "plástico",
+      "goma"
+    ],
+    "answer": 0,
+    "explanation": "Los metales como el cobre conducen bien la electricidad; por eso se usan en cables eléctricos."
+  },
+  {
+    "subject": "Música",
+    "icon": "🎵",
+    "question": "Un crescendo indica que la música debe...",
+    "options": [
+      "aumentar progresivamente la intensidad",
+      "pararse de golpe",
+      "ir cada vez más lenta siempre",
+      "tocarse sin ritmo"
+    ],
+    "answer": 0,
+    "explanation": "Crescendo significa crecer en intensidad: se empieza más suave y se va aumentando el volumen."
+  },
+  {
+    "subject": "Educación Plástica",
+    "icon": "🎨",
+    "question": "El contraste visual se produce cuando...",
+    "options": [
+      "hay diferencias claras entre elementos",
+      "todo es idéntico",
+      "no se ve nada",
+      "solo se usa blanco"
+    ],
+    "answer": 0,
+    "explanation": "El contraste aparece al comparar claro/oscuro, grande/pequeño, cálido/frío, lleno/vacío, etc."
+  },
+  {
+    "subject": "Valores / Atención Educativa",
+    "icon": "🤝",
+    "question": "La solidaridad es...",
+    "options": [
+      "ayudar a otras personas cuando lo necesitan",
+      "competir haciendo trampas",
+      "ignorar problemas sociales",
+      "burlarse de quien falla"
+    ],
+    "answer": 0,
+    "explanation": "La solidaridad implica colaborar y apoyar a otras personas o causas justas sin esperar siempre algo a cambio."
+  }
+];
+
+    const state = {
+      current: 0,
+      selected: Array(QUESTIONS.length).fill(null)
+    };
+
+    const subjectNames = [...new Set(QUESTIONS.map(q => q.subject))];
+    const subjectIcons = Object.fromEntries(QUESTIONS.map(q => [q.subject, q.icon]));
+
+    const els = {
+      miniScore: document.getElementById("miniScore"),
+      answeredCount: document.getElementById("answeredCount"),
+      remainingCount: document.getElementById("remainingCount"),
+      progressBar: document.getElementById("progressBar"),
+      subjectList: document.getElementById("subjectList"),
+      subjectBadge: document.getElementById("subjectBadge"),
+      questionNumber: document.getElementById("questionNumber"),
+      questionText: document.getElementById("questionText"),
+      options: document.getElementById("options"),
+      feedback: document.getElementById("feedback"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackText: document.getElementById("feedbackText"),
+      hintText: document.getElementById("hintText"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      quizScreen: document.getElementById("quizScreen"),
+      resultScreen: document.getElementById("resultScreen"),
+      finalScore: document.getElementById("finalScore"),
+      finalMessage: document.getElementById("finalMessage"),
+      breakdown: document.getElementById("breakdown"),
+      review: document.getElementById("review"),
+      toggleReviewBtn: document.getElementById("toggleReviewBtn"),
+      restartBtn: document.getElementById("restartBtn")
+    };
+
+    function countAnswered() {
+      return state.selected.filter(v => v !== null).length;
+    }
+
+    function countCorrect() {
+      return state.selected.reduce((total, selected, index) => {
+        return total + (selected === QUESTIONS[index].answer ? 1 : 0);
+      }, 0);
+    }
+
+    function updateSidebar() {
+      const answered = countAnswered();
+      const correct = countCorrect();
+      els.miniScore.textContent = correct;
+      els.answeredCount.textContent = answered;
+      els.remainingCount.textContent = QUESTIONS.length - answered;
+      els.progressBar.style.width = `${(answered / QUESTIONS.length) * 100}%`;
+
+      els.subjectList.innerHTML = subjectNames.map(subject => {
+        const total = QUESTIONS.filter(q => q.subject === subject).length;
+        const answeredSubject = QUESTIONS.filter((q, i) => q.subject === subject && state.selected[i] !== null).length;
+        return `
+          <div class="subject-chip">
+            <span class="left"><span>${subjectIcons[subject]}</span><span class="name">${subject}</span></span>
+            <span class="count">${answeredSubject}/${total}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.current];
+      const selected = state.selected[state.current];
+
+      els.subjectBadge.textContent = `${q.icon} ${q.subject}`;
+      els.questionNumber.textContent = `Pregunta ${state.current + 1} de ${QUESTIONS.length}`;
+      els.questionText.textContent = q.question;
+
+      els.options.innerHTML = q.options.map((option, index) => {
+        const isAnswered = selected !== null;
+        const isCorrect = index === q.answer;
+        const isSelected = index === selected;
+        let cls = "";
+        let mark = "";
+
+        if (isAnswered && isCorrect) {
+          cls = "correct";
+          mark = "✓";
+        } else if (isAnswered && isSelected && !isCorrect) {
+          cls = "wrong";
+          mark = "✕";
+        }
+
+        return `
+          <button class="option ${cls}" ${isAnswered ? "disabled" : ""} data-index="${index}">
+            <span class="letter">${String.fromCharCode(65 + index)}</span>
+            <span>${option}</span>
+            <span class="mark">${mark}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".option").forEach(button => {
+        button.addEventListener("click", () => selectAnswer(Number(button.dataset.index)));
+      });
+
+      if (selected === null) {
+        els.feedback.className = "feedback";
+        els.feedbackTitle.textContent = "";
+        els.feedbackText.textContent = "";
+        els.hintText.textContent = "Elige una opción para ver la explicación.";
+      } else {
+        const ok = selected === q.answer;
+        els.feedback.className = `feedback show ${ok ? "good" : "bad"}`;
+        els.feedbackTitle.textContent = ok ? "✅ Correcto" : "❌ No es correcta";
+        els.feedbackText.textContent = q.explanation;
+        els.hintText.textContent = ok ? "Buen trabajo. Puedes continuar." : `La respuesta correcta era: ${q.options[q.answer]}.`;
+      }
+
+      els.prevBtn.disabled = state.current === 0;
+      els.nextBtn.textContent = state.current === QUESTIONS.length - 1 ? "Ver resultado" : "Siguiente";
+      updateSidebar();
+    }
+
+    function selectAnswer(index) {
+      if (state.selected[state.current] !== null) return;
+      state.selected[state.current] = index;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (state.current < QUESTIONS.length - 1) {
+        state.current += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.current > 0) {
+        state.current -= 1;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      els.quizScreen.classList.remove("active");
+      els.resultScreen.classList.add("active");
+
+      const correct = countCorrect();
+      const grade = (correct / QUESTIONS.length * 10).toFixed(2).replace(".", ",");
+      els.finalScore.textContent = `${correct}/${QUESTIONS.length}`;
+      els.finalMessage.textContent = `Calificación orientativa: ${grade} sobre 10. Recuerda que cada explicación sirve para repasar el procedimiento o la idea clave.`;
+
+      els.breakdown.innerHTML = subjectNames.map(subject => {
+        const indexes = QUESTIONS
+          .map((q, i) => q.subject === subject ? i : -1)
+          .filter(i => i !== -1);
+        const total = indexes.length;
+        const correctSubject = indexes.filter(i => state.selected[i] === QUESTIONS[i].answer).length;
+        const pct = total ? Math.round((correctSubject / total) * 100) : 0;
+        return `
+          <div class="break">
+            <strong><span>${subjectIcons[subject]} ${subject}</span><span>${correctSubject}/${total}</span></strong>
+            <div class="bar"><div style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      els.review.innerHTML = QUESTIONS.map((q, i) => {
+        const selected = state.selected[i];
+        const ok = selected === q.answer;
+        const studentAnswer = selected === null ? "Sin responder" : q.options[selected];
+        return `
+          <div class="review-item">
+            <div class="top">
+              <span>${i + 1}. ${q.icon} ${q.subject}</span>
+              <span class="${ok ? "ok" : "ko"}">${ok ? "Correcta" : "Incorrecta"}</span>
+            </div>
+            <p><strong>Pregunta:</strong> ${q.question}</p>
+            <p><strong>Tu respuesta:</strong> ${studentAnswer}</p>
+            <p><strong>Respuesta correcta:</strong> ${q.options[q.answer]}</p>
+            <p><strong>Explicación:</strong> ${q.explanation}</p>
+          </div>
+        `;
+      }).join("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restart() {
+      state.current = 0;
+      state.selected = Array(QUESTIONS.length).fill(null);
+      els.resultScreen.classList.remove("active");
+      els.quizScreen.classList.add("active");
+      els.review.classList.remove("show");
+      els.toggleReviewBtn.textContent = "Ver revisión completa";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    els.nextBtn.addEventListener("click", nextQuestion);
+    els.prevBtn.addEventListener("click", prevQuestion);
+    els.restartBtn.addEventListener("click", restart);
+    els.toggleReviewBtn.addEventListener("click", () => {
+      els.review.classList.toggle("show");
+      els.toggleReviewBtn.textContent = els.review.classList.contains("show")
+        ? "Ocultar revisión completa"
+        : "Ver revisión completa";
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
